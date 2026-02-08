@@ -170,6 +170,10 @@ func (o *Oracle) KernelArgs(string, quirks.Quirks) procfs.Parameters {
 
 // NetworkConfiguration implements the runtime.Platform interface.
 func (o *Oracle) NetworkConfiguration(ctx context.Context, _ state.State, ch chan<- *runtime.PlatformNetworkConfig) error {
+	if err := netutils.Wait(ctx, r); err != nil {
+		return nil, err
+	}
+
 	log.Printf("fetching oracle metadata from: %q", OracleMetadataEndpoint)
 
 	metadata, err := o.getMetadata(ctx)
